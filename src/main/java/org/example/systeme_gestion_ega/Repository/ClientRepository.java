@@ -10,6 +10,8 @@ import java.util.Optional;
 @Repository
 public interface ClientRepository extends JpaRepository<Client, Long> {
 
+    List<Client> findByActiveTrue();
+
     Optional<Client> findByEmail(String email);
 
     Optional<Client> findByCode(String code);

@@ -43,6 +43,9 @@ public class Client {
     private String email;
     private String nationalite;
 
+    @Column(nullable = false)
+    private boolean active = true; // Par défaut, le client est actif
+
     // Dans ton entité Client.java
 
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

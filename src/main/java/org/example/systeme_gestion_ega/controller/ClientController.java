@@ -25,11 +25,18 @@ public class ClientController {
         return clientService.creerClient(client);
     }
 
-    @GetMapping("/liste")
+    @GetMapping("/listetous")
     @PreAuthorize("hasAnyAuthority('GESTIONNAIRE', 'ADMIN')")
     public List<Client> listerTous() {
         return clientService.listerTousLesClients();
     }
+
+    @GetMapping("/actifs")
+    @PreAuthorize("hasAnyAuthority('GESTIONNAIRE', 'ADMIN')")
+    public List<Client> getClientsActifs() {
+        return clientService.listerClientsActifs();
+    }
+
 
     // Recherche par CODE (Identifiant métier unique)
     @GetMapping("/code/{code}")

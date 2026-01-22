@@ -40,6 +40,10 @@ public class ClientService {
     public List<Client> listerTousLesClients() {
         return clientRepository.findAll();
     }
+    // Pour l'interface standard (Tableau des clients)
+    public List<Client> listerClientsActifs() {
+        return clientRepository.findByActiveTrue();
+    }
 
     // Utilisé pour charger le client avant modification ou suppression
     public Client trouverParId(Long id) {
@@ -79,11 +83,19 @@ public class ClientService {
         return clientRepository.save(client);
     }
 
-    @Transactional
+//    @Transactional
+//    public void effacerClient(Long id) {
+//        if (!clientRepository.existsById(id)) {
+//            throw new RuntimeException("Impossible de supprimer : client inexistant");
+//        }
+//        clientRepository.deleteById(id);
+//    }
+
     public void effacerClient(Long id) {
-        if (!clientRepository.existsById(id)) {
-            throw new RuntimeException("Impossible de supprimer : client inexistant");
-        }
-        clientRepository.deleteById(id);
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Client non trouvé"));
+
+        client.setActive(false); // On désactive au lieu de supprimer
+        clientRepository.save(client);
     }
 }
